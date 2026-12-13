@@ -46,6 +46,7 @@ parse_config:
     "&dev_mac_bt": {t: Mac BT, type: device}
     "&out OUT_USB": {t: Mac USB, type: device}
     "&bt BT_CLR": {t: BT clear, type: device}
+    "&bootloader": {t: Flash, type: boot}
     "&dpi_fast": {t: DPI, type: mouse}
     "&mmv MOVE_UP": {t: "↑", type: mouse}
     "&mmv MOVE_DOWN": {t: "↓", type: mouse}
@@ -62,4 +63,5 @@ draw_config:
   svg_extra_style: |
     rect.mouse { fill: #ffb23d; }
     rect.device { fill: #7cc7ff; }
-    text.mouse, text.device { fill: #1a1a1a; }
+    rect.boot { fill: #ff6b6b; }
+    text.mouse, text.device, text.boot { fill: #1a1a1a; }

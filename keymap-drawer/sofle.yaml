@@ -128,8 +128,8 @@ layers:
   - {t: iPad, type: device}
   - {t: Mac BT, type: device}
   - {t: BT clear, type: device}
-  - ''
-  - ''
+  - {t: Flash, type: boot}
+  - {t: Flash, type: boot}
   - ''
   - ''
   - ''
