@@ -1,0 +1,65 @@
+# keymap-drawer config: readable legends for local behaviors.
+# Render with: sofle (see ~/.local/bin/sofle)
+parse_config:
+  trans_legend: {t: "▽", type: trans}
+  zmk_keycode_map:
+    LEFT_SHIFT: Shift
+    RIGHT_SHIFT: Shift
+    LEFT_CONTROL: Ctrl
+    RIGHT_CONTROL: Ctrl
+    LEFT_ALT: Alt
+    LEFT_GUI: Cmd
+    RIGHT_GUI: Cmd
+    BACKSPACE: "⌫"
+    ENTER: "⏎"
+    ESCAPE: Esc
+    C_PLAY_PAUSE: "⏯"
+    C_SLEEP: Sleep
+    K_COPY: Copy
+    K_PASTE: Paste
+    LEFT_BRACKET: "["
+    RIGHT_BRACKET: "]"
+    RBRC: "]"
+    BACKSLASH: "\\"
+    SEMICOLON: ";"
+    SINGLE_QUOTE: "'"
+    COMMA: ","
+    DOT: "."
+    SLASH: "/"
+    EQUAL: "="
+    MINUS: "-"
+    UNDERSCORE: "_"
+    UP: "↑"
+    DOWN: "↓"
+    LEFT: "←"
+    RIGHT: "→"
+    SPACE: "␣"
+    TAB: "⇥"
+  raw_binding_map:
+    "&mo_1_rgb": Lower
+    "&mo_3_rgb_hold 3": Raise
+    "&mouse_lock 4": {t: "🖱 lock", type: mouse}
+    "&mo_4_rgb_hold 4": Mouse
+    "&mouse_unlock": {t: "🖱 unlock", type: mouse}
+    "&mac_tilde": "~"
+    "&dev_ipad": {t: iPad, type: device}
+    "&dev_mac_bt": {t: Mac BT, type: device}
+    "&out OUT_USB": {t: Mac USB, type: device}
+    "&bt BT_CLR": {t: BT clear, type: device}
+    "&dpi_fast": {t: DPI, type: mouse}
+    "&mmv MOVE_UP": {t: "↑", type: mouse}
+    "&mmv MOVE_DOWN": {t: "↓", type: mouse}
+    "&mmv MOVE_LEFT": {t: "←", type: mouse}
+    "&mmv MOVE_RIGHT": {t: "→", type: mouse}
+    "&msc SCRL_UP": {t: "scroll ↑", type: mouse}
+    "&msc SCRL_DOWN": {t: "scroll ↓", type: mouse}
+    "&mkp LCLK": {t: Clic G, type: mouse}
+    "&mkp RCLK": {t: Clic D, type: mouse}
+    "&mkp MCLK": {t: Clic M, type: mouse}
+draw_config:
+  key_h: 56
+  dark_mode: auto
+  svg_extra_style: |
+    rect.mouse { fill: #ffb23d; }
+    rect.device { fill: #7cc7ff; }
+    text.mouse, text.device { fill: #1a1a1a; }
