@@ -14,6 +14,17 @@
             bindings = <&mo_3_rgb_hold>, <&kp>;
         };
 
+        // Hold: mouse layer while held. Tap: lock it (unlocked by mouse_unlock
+        // on the same key in layer4). hold-preferred so moving starts at once.
+        // Usage: &mouse_ht 4 4
+        mouse_ht: mouse_ht {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&mo_4_rgb_hold>, <&mouse_lock>;
+        };
+
         // Switch macOS Spaces.
         desktop_encoder: desktop_encoder {
             compatible = "zmk,behavior-sensor-rotate";
