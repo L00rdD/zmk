@@ -56,3 +56,36 @@
         };
     };
 };
+
+/ {
+    macros {
+        // DPI cycle. Layer 5 = fast flag, layer 6 = precise flag.
+        dpi_fast: dpi_fast {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &tog 5 &rgb_ug RGB_COLOR_HSB(0, 100, 80)>;
+        };
+        dpi_slow: dpi_slow {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &tog 5 &tog 6 &rgb_ug RGB_COLOR_HSB(170, 100, 80)>;
+        };
+        dpi_normal: dpi_normal {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &tog 6 &rgb_ug RGB_COLOR_HSB(40, 100, 80)>;
+        };
+
+        // One key per device.
+        dev_ipad: dev_ipad {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &out OUT_BLE &bt BT_SEL 1>;
+        };
+        dev_mac_bt: dev_mac_bt {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &out OUT_BLE &bt BT_SEL 0>;
+        };
+    };
+};
