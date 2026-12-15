@@ -1,0 +1,48 @@
+/*
+ * Local behaviors: layer-tap with underglow colour, and encoder actions.
+ */
+
+/ {
+    behaviors {
+        // Tap: key, hold: layer with its underglow colour. Usage: &lt3_rgb 3 N
+        lt3_rgb: lt3_rgb {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <150>;
+            bindings = <&mo_3_rgb_hold>, <&kp>;
+        };
+
+        // Hold: mouse layer while held. Tap: lock it (unlocked by mouse_unlock
+        // on the same key in layer4). hold-preferred so moving starts at once.
+        // Usage: &mouse_ht 4 4
+        mouse_ht: mouse_ht {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&mo_4_rgb_hold>, <&mouse_lock>;
+        };
+
+        // Switch macOS Spaces.
+        desktop_encoder: desktop_encoder {
+            compatible = "zmk,behavior-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            bindings = <&kp LC(RIGHT)>, <&kp LC(LEFT)>;
+        };
+
+        rgb_encoder: rgb_encoder {
+            compatible = "zmk,behavior-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            bindings = <&rgb_ug RGB_BRI>, <&rgb_ug RGB_BRD>;
+        };
+
+        scroll_encoder: scroll_encoder {
+            compatible = "zmk,behavior-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            bindings = <&msc SCRL_DOWN>, <&msc SCRL_UP>;
+            tap-ms = <30>;
+        };
+    };
+};

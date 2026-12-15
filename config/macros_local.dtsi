@@ -1,0 +1,121 @@
+/*
+ * Local macros.
+ *
+ * Layer keys light the underglow with a per-layer colour while held, then
+ * restore the base colour (must match CONFIG_ZMK_RGB_UNDERGLOW_*_START).
+ */
+
+#define BASE_HSB RGB_COLOR_HSB(315, 100, 80)
+
+// Momentary layer + underglow colour while held.
+#define MO_RGB(name, layer, hue)                                     \
+    name: name {                                                     \
+        compatible = "zmk,behavior-macro";                           \
+        #binding-cells = <0>;                                        \
+        wait-ms = <0>;                                               \
+        tap-ms = <0>;                                                \
+        bindings                                                     \
+            = <&macro_press &mo layer>                               \
+            , <&macro_tap &rgb_ug RGB_COLOR_HSB(hue, 100, 80)>       \
+            , <&macro_pause_for_release>                             \
+            , <&macro_release &mo layer>                             \
+            , <&macro_tap &rgb_ug BASE_HSB>;                         \
+    };
+
+/ {
+    macros {
+        MO_RGB(mo_1_rgb, 1, 200)
+        MO_RGB(mo_2_rgb, 2, 0)
+
+        // Hold side of lt3_rgb: the layer comes from the hold-tap parameter.
+        mo_3_rgb_hold: mo_3_rgb_hold {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings
+                = <&macro_param_1to1>
+                , <&macro_press &mo MACRO_PLACEHOLDER>
+                , <&macro_tap &rgb_ug RGB_COLOR_HSB(120, 100, 80)>
+                , <&macro_pause_for_release>
+                , <&macro_param_1to1>
+                , <&macro_release &mo MACRO_PLACEHOLDER>
+                , <&macro_tap &rgb_ug BASE_HSB>;
+        };
+
+        // "~" on a macOS layout: Option+N dead key, then space.
+        mac_tilde: mac_tilde {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings
+                = <&macro_press &kp LALT>
+                , <&macro_tap &kp N>
+                , <&macro_release &kp LALT>
+                , <&macro_tap &kp SPACE>;
+        };
+    };
+};
+
+/ {
+    macros {
+        // DPI cycle. Layer 5 = fast flag, layer 6 = precise flag.
+        dpi_fast: dpi_fast {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &tog 5 &rgb_ug RGB_COLOR_HSB(0, 100, 80)>;
+        };
+        dpi_slow: dpi_slow {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &tog 5 &tog 6 &rgb_ug RGB_COLOR_HSB(170, 100, 80)>;
+        };
+        dpi_normal: dpi_normal {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &tog 6 &rgb_ug RGB_COLOR_HSB(40, 100, 80)>;
+        };
+
+        // Mouse layer lock / unlock (see mouse_ht).
+        mouse_lock: mouse_lock {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            bindings
+                = <&macro_param_1to1>
+                , <&macro_tap &tog MACRO_PLACEHOLDER>
+                , <&macro_tap &rgb_ug RGB_COLOR_HSB(40, 100, 80)>;
+        };
+        mouse_unlock: mouse_unlock {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &tog 4 &rgb_ug BASE_HSB>;
+        };
+
+        // Hold side of mouse_ht.
+        mo_4_rgb_hold: mo_4_rgb_hold {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings
+                = <&macro_param_1to1>
+                , <&macro_press &mo MACRO_PLACEHOLDER>
+                , <&macro_tap &rgb_ug RGB_COLOR_HSB(40, 100, 80)>
+                , <&macro_pause_for_release>
+                , <&macro_param_1to1>
+                , <&macro_release &mo MACRO_PLACEHOLDER>
+                , <&macro_tap &rgb_ug BASE_HSB>;
+        };
+
+        // One key per device.
+        dev_ipad: dev_ipad {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &out OUT_BLE &bt BT_SEL 1>;
+        };
+        dev_mac_bt: dev_mac_bt {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &out OUT_BLE &bt BT_SEL 0>;
+        };
+    };
+};
