@@ -42,6 +42,8 @@ parse_config:
     "&mo_4_rgb_hold 4": Mouse
     "&mouse_unlock": {t: "🖱 unlock", type: mouse}
     "&mac_tilde": "~"
+    "&kp LC(UP)": Mission Ctrl
+    "&kp LC(DOWN)": App Exposé
     "&dev_ipad": {t: iPad, type: device}
     "&dev_mac_bt": {t: Mac BT, type: device}
     "&out OUT_USB": {t: Mac USB, type: device}
